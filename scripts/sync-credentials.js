@@ -3,7 +3,9 @@ import path from 'path';
 import url from 'url';
 
 // Define target path
-const TARGET_DIR = process.env.MASTER_CREDENTIALS_DIR || path.resolve(process.cwd(), 'Credentials');
+const __filename = url.fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const TARGET_DIR = process.env.MASTER_CREDENTIALS_DIR || path.resolve(__dirname, '..', 'Credentials');
 const PROJECT_DIR = process.env.SYNC_PROJECT_DIR || (() => {
     // Prefer local configs in the Resource-Sync repo if present, otherwise fall back to MASTER-C project
     const localConfig = path.resolve(process.cwd(), 'configs', 'config.json');
