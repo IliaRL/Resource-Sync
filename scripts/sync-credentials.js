@@ -3,8 +3,15 @@ import path from 'path';
 import url from 'url';
 
 // Define target path
-const TARGET_DIR = '/Users/ilialiston/MASTER-C/Credentials';
-const PROJECT_DIR = process.env.SYNC_PROJECT_DIR || '/Users/ilialiston/AIClient2API';
+const TARGET_DIR = process.env.MASTER_CREDENTIALS_DIR || path.resolve(process.cwd(), 'Credentials');
+const PROJECT_DIR = process.env.SYNC_PROJECT_DIR || (() => {
+    // Prefer local configs in the Resource-Sync repo if present, otherwise fall back to MASTER-C project
+    const localConfig = path.resolve(process.cwd(), 'configs', 'config.json');
+    if (fs.existsSync(localConfig)) return path.resolve(process.cwd());
+    const fallback = '/Users/ilialiston/MASTER-C/AIClient2API';
+    if (fs.existsSync(path.join(fallback, 'configs', 'config.json'))) return fallback;
+    return process.cwd();
+})();
 
 export async function syncCredentials(options = {}) {
     const dryRun = options.dryRun || false;
