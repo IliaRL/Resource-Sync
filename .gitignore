@@ -1,0 +1,12 @@
+# Node
+node_modules/
+# Python
+venv/
+__pycache__/
+*.pyc
+# macOS
+.DS_Store
+# Secrets
+*.key
+*.pem
+.env
